@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Centauro VR - Future Running Showroom - ExperiÃªncia imersiva de realidade virtual para tÃªnis de corrida">
+    <meta name="theme-color" content="#FF6B00">
+    <title>Centauro VR - Future Running Showroom</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vr-interface.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="centauro-logo">
+                <svg viewBox="0 0 200 60" class="logo-svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#FF6B00;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <text x="100" y="42" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="36" fill="url(#logoGradient)">CENTAURO</text>
+                    <text x="100" y="56" text-anchor="middle" font-family="Rajdhani, sans-serif" font-weight="500" font-size="10" fill="#00FFFF" letter-spacing="4">FUTURE RUNNING</text>
+                </svg>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+            <div class="loading-text" id="loading-text">Inicializando experiÃªncia VR...</div>
+            <div class="loading-particles" id="loading-particles"></div>
+        </div>
+    </div>
+
+    <div id="app" class="app hidden">
+        <canvas id="webgl-canvas"></canvas>

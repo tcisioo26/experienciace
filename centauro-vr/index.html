@@ -1,0 +1,427 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Centauro VR - Future Running Showroom - ExperiÃªncia imersiva de realidade virtual para tÃªnis de corrida">
+    <meta name="theme-color" content="#FF6B00">
+    <title>Centauro VR - Future Running Showroom</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vr-interface.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="centauro-logo">
+                <svg viewBox="0 0 200 60" class="logo-svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#FF6B00;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <text x="100" y="42" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="36" fill="url(#logoGradient)">CENTAURO</text>
+                    <text x="100" y="56" text-anchor="middle" font-family="Rajdhani, sans-serif" font-weight="500" font-size="10" fill="#00FFFF" letter-spacing="4">FUTURE RUNNING</text>
+                </svg>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+            <div class="loading-text" id="loading-text">Inicializando experiÃªncia VR...</div>
+            <div class="loading-particles" id="loading-particles"></div>
+        </div>
+    </div>
+
+    <div id="app" class="app hidden">
+        <canvas id="webgl-canvas"></canvas>
+
+        <div id="ui-overlay" class="ui-overlay">
+            <header class="hud-header">
+                <div class="hud-logo">
+                    <svg class="logo-mini" viewBox="0 0 120 36">
+                        <text x="60" y="26" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="22" fill="#FF6B00">CENTAURO</text>
+                        <text x="60" y="34" text-anchor="middle" font-family="Rajdhani, sans-serif" font-weight="500" font-size="6" fill="#00FFFF" letter-spacing="3">FUTURE RUNNING</text>
+                    </svg>
+                </div>
+                <div class="hud-status" id="hud-status">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span id="status-text">Modo Desktop</span>
+                </div>
+                <div class="hud-controls">
+                    <button id="vr-enter-btn" class="hud-btn primary" title="Entrar em VR">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 3l14 9-14 9V3zm14 0v18"></path>
+                        </svg>
+                        <span>VR</span>
+                    </button>
+                    <button id="help-btn" class="hud-btn secondary" title="Ajuda">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            <nav class="hud-nav" id="hud-nav">
+                <button class="nav-btn active" data-area="entrada" title="Entrada">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span>Entrada</span>
+                </button>
+                <button class="nav-btn" data-area="galeria" title="Galeria de TÃªnis">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                        <path d="M8 21h8"></path>
+                        <path d="M12 17v4"></path>
+                    </svg>
+                    <span>Galeria</span>
+                </button>
+                <button class="nav-btn" data-area="tecnologias" title="Tecnologias">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"></polygon>
+                        <path d="M12 22V12"></path>
+                        <path d="M22 15.5V8.5"></path>
+                        <path d="M12 2l-10 6.5"></path>
+                        <path d="M2 8.5v7"></path>
+                    </svg>
+                    <span>Tecnologias</span>
+                </button>
+                <button class="nav-btn" data-area="comparacao" title="ComparaÃ§Ã£o">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="7" height="9"></rect>
+                        <rect x="15" y="3" width="7" height="9"></rect>
+                        <rect x="2" y="16" width="7" height="9"></rect>
+                        <rect x="15" y="16" width="7" height="9"></rect>
+                    </svg>
+                    <span>Comparar</span>
+                </button>
+                <button class="nav-btn" data-area="destaques" title="Destaques">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span>Destaques</span>
+                </button>
+            </nav>
+
+            <div class="hud-minimap" id="hud-minimap">
+                <div class="minimap-label">MAPA DO SHOWROOM</div>
+                <div class="minimap-area" data-area="entrada"></div>
+                <div class="minimap-area" data-area="galeria"></div>
+                <div class="minimap-area" data-area="tecnologias"></div>
+                <div class="minimap-area" data-area="comparacao"></div>
+                <div class="minimap-area" data-area="destaques"></div>
+                <div class="minimap-player" id="minimap-player"></div>
+            </div>
+        </div>
+
+        <div id="info-panel" class="info-panel hidden">
+            <div class="panel-header">
+                <h2 id="panel-title"></h2>
+                <button class="panel-close" id="panel-close" aria-label="Fechar painel">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="panel-content" id="panel-content"></div>
+        </div>
+
+        <div id="product-detail" class="product-detail hidden">
+            <div class="detail-header">
+                <div class="detail-badge" id="detail-category"></div>
+                <button class="detail-close" id="detail-close" aria-label="Voltar Ã  galeria">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="detail-body">
+                <div class="detail-visual" id="detail-visual">
+                    <div class="shoe-image-container" id="shoe-image-container">
+                        <img id="shoe-image" src="" alt="" class="shoe-image">
+                        <div class="scan-effect" id="scan-effect"></div>
+                    </div>
+                    <div class="detail-hologram" id="detail-hologram"></div>
+                </div>
+                <div class="detail-info" id="detail-info">
+                    <h1 id="detail-name"></h1>
+                    <div class="detail-brand" id="detail-brand"></div>
+                    <p class="detail-description" id="detail-description"></p>
+                    <div class="detail-specs">
+                        <h3>EspecificaÃ§Ãµes TÃ©cnicas</h3>
+                        <div class="specs-grid" id="specs-grid"></div>
+                    </div>
+                    <div class="detail-technologies">
+                        <h3>Tecnologias</h3>
+                        <div class="tech-tags" id="tech-tags"></div>
+                    </div>
+                    <div class="detail-usage">
+                        <h3>IndicaÃ§Ã£o de Uso</h3>
+                        <p id="detail-usage-text"></p>
+                    </div>
+                    <div class="detail-strengths">
+                        <h3>Pontos Fortes</h3>
+                        <ul id="detail-strengths-list"></ul>
+                    </div>
+        <div id="comparison-panel" class="comparison-panel hidden">
+            <div class="comparison-header">
+                <h2>ComparaÃ§Ã£o de TÃªnis</h2>
+                <button class="comparison-close" id="comparison-close" aria-label="Fechar comparaÃ§Ã£o">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="comparison-body">
+                <div class="comparison-selector">
+                    <h3>Selecione atÃ© 3 tÃªnis para comparar</h3>
+                    <div class="selected-shoes" id="selected-shoes"></div>
+                    <div class="shoe-picker" id="shoe-picker"></div>
+                </div>
+                <div class="comparison-table-container" id="comparison-table-container">
+                    <table class="comparison-table" id="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>EspecificaÃ§Ã£o</th>
+                                <th class="shoe-col" id="col-1"><button class="remove-shoe" data-index="0">Ã—</button></th>
+                                <th class="shoe-col" id="col-2"><button class="remove-shoe" data-index="1">Ã—</button></th>
+                                <th class="shoe-col" id="col-3"><button class="remove-shoe" data-index="2">Ã—</button></th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        <div id="help-modal" class="modal hidden">
+            <div class="modal-content help-content">
+                <div class="modal-header">
+                    <h2>Guia de Controles</h2>
+                    <button class="modal-close" id="help-close" aria-label="Fechar ajuda">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-section">
+                        <h3><span class="help-icon desktop">ðŸ–¥ï¸</span><span class="help-icon vr">ðŸ¥½</span> Desktop</h3>
+                        <div class="control-list">
+                            <div class="control-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>MovimentaÃ§Ã£o</span></div>
+                            <div class="control-item"><kbd>Mouse</kbd> <span>Olhar ao redor</span></div>
+                            <div class="control-item"><kbd>Clique</kbd> <span>Interagir / Selecionar</span></div>
+                            <div class="control-item"><kbd>Shift</kbd> <span>Correr</span></div>
+                            <div class="control-item"><kbd>ESC</kbd> <span>Fechar painÃ©is / Sair VR</span></div>
+                            <div class="control-item"><kbd>EspaÃ§o</kbd> <span>Pular</span></div>
+                        </div>
+                    </div>
+                    <div class="help-section">
+                        <h3><span class="help-icon vr">ðŸ¥½</span> Realidade Virtual (Meta Quest)</h3>
+                        <div class="control-list">
+                            <div class="control-item"><span class="controller-btn">Thumbstick Esquerdo</span> <span>Teletransporte / Movimento</span></div>
+                            <div class="control-item"><span class="controller-btn">Thumbstick Direito</span> <span>RotaÃ§Ã£o / Virar</span></div>
+                            <div class="control-item"><span class="controller-btn">Gatilho (Trigger)</span> <span>Selecionar / Interagir</span></div>
+                            <div class="control-item"><span class="controller-btn">Aperto (Grip)</span> <span>Pegar / Segurar</span></div>
+                            <div class="control-item"><span class="controller-btn">BotÃ£o A / X</span> <span>Menu / OpÃ§Ãµes</span></div>
+                            <div class="control-item"><span class="controller-btn">BotÃ£o B / Y</span> <span>Voltar / Cancelar</span></div>
+                            <div class="control-item"><span class="controller-btn">MÃ£o Aberta</span> <span>Rastreamento de mÃ£os (quando disponÃ­vel)</span></div>
+                        </div>
+                    </div>
+                    <div class="help-section">
+                        <h3>ðŸŽ¯ NavegaÃ§Ã£o no Showroom</h3>
+                        <ul class="help-tips">
+                            <li>Use a barra de navegaÃ§Ã£o inferior ou o minimapa para ir entre Ã¡reas</li>
+                            <li>Na Galeria, clique em um tÃªnis para ver detalhes completos</li>
+                            <li>Nas EstaÃ§Ãµes de Tecnologia, aproxime-se para ver animaÃ§Ãµes explicativas</li>
+                            <li>Na Ãrea de ComparaÃ§Ã£o, selecione atÃ© 3 tÃªnis para comparar lado a lado</li>
+                            <li>Nos Destaques, veja os lanÃ§amentos com efeitos visuais especiais</li>
+                        </ul>
+                    </div>
+                    <div class="help-section">
+                        <h3>âš™ï¸ Dicas de Conforto VR</h3>
+                        <ul class="help-tips">
+                            <li>FaÃ§a pausas a cada 20-30 minutos</li>
+                            <li>Use teletransporte em vez de movimento contÃ­nuo se sentir enjoo</li>
+                            <li>Mantenha o espaÃ§o fÃ­sico livre de obstÃ¡culos</li>
+                            <li>Ajuste o IPD (distÃ¢ncia interpupilar) no headset</li>
+                            <li>Se sentir desconforto, remova o headset imediatamente</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+                </div>
+            </div>
+        </div>
+                        </svg>
+                    </button>
+                    <button id="settings-btn" class="hud-btn secondary" title="ConfiguraÃ§Ãµes">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </button>
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content settings-content">
+                <div class="modal-header">
+                    <h2>ConfiguraÃ§Ãµes</h2>
+                    <button class="modal-close" id="settings-close" aria-label="Fechar configuraÃ§Ãµes">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <h3>GrÃ¡ficos</h3>
+                        <label class="setting-item">
+                            <span>Qualidade GrÃ¡fica</span>
+                            <select id="graphics-quality">
+                                <option value="low">Baixa (Melhor desempenho)</option>
+                                <option value="medium" selected>MÃ©dia (Equilibrado)</option>
+                                <option value="high">Alta (Melhor visual)</option>
+                                <option value="auto">AutomÃ¡tico</option>
+                            </select>
+                        </label>
+                        <label class="setting-item">
+                            <span>PartÃ­culas Ambientais</span>
+                            <input type="checkbox" id="particles-enabled" checked>
+                        </label>
+                        <label class="setting-item">
+                            <span>Efeitos de PÃ³s-processamento</span>
+                            <input type="checkbox" id="postprocessing-enabled" checked>
+                        </label>
+                        <label class="setting-item">
+                            <span>Sombras</span>
+                            <input type="checkbox" id="shadows-enabled">
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <h3>VR / Conforto</h3>
+                        <label class="setting-item">
+                            <span>Modo de Movimento VR</span>
+                            <select id="vr-movement-mode">
+                                <option value="teleport">Teletransporte (Recomendado)</option>
+                                <option value="smooth">Suave / ContÃ­nuo</option>
+                                <option value="snap">RotaÃ§Ã£o por EstÃ¡gios</option>
+                            </select>
+                        </label>
+                        <label class="setting-item">
+                            <span>Rastreamento de MÃ£os</span>
+                            <input type="checkbox" id="hand-tracking-enabled" checked>
+                        </label>
+                        <label class="setting-item">
+                            <span>Vignette de Conforto</span>
+                            <input type="checkbox" id="vignette-enabled" checked>
+                        </label>
+                        <label class="setting-item">
+                            <span>Reduzir Movimento de CabeÃ§a</span>
+                            <input type="checkbox" id="reduce-motion">
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <h3>Interface</h3>
+                        <label class="setting-item">
+                            <span>Idioma</span>
+                            <select id="language-select">
+                                <option value="pt-BR" selected>PortuguÃªs (Brasil)</option>
+                                <option value="en">English</option>
+                            </select>
+                        </label>
+                        <label class="setting-item">
+                            <span>Mostrar HUD</span>
+        <div id="welcome-modal" class="modal">
+            <div class="modal-content welcome-content">
+                <div class="welcome-animation" id="welcome-animation"></div>
+                <h1>Bem-vindo ao <span class="highlight">Centauro Future Running</span></h1>
+                <p class="welcome-subtitle">O showroom de tÃªnis de corrida mais avanÃ§ado da galÃ¡xia</p>
+                <div class="welcome-features">
+                    <div class="feature-item">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 3l14 9-14 9V3zm14 0v18"></path>
+                        </svg>
+                        <span>ExperiÃªncia VR Imersiva</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                            <path d="M8 21h8"></path>
+                            <path d="M12 17v4"></path>
+                        </svg>
+                        <span>CatÃ¡logo Completo de TÃªnis</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"></polygon>
+                            <path d="M12 22V12"></path>
+                        </svg>
+                        <span>Tecnologias Explicadas</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span>ComparaÃ§Ã£o AvanÃ§ada</span>
+                    </div>
+                </div>
+                <div class="welcome-actions">
+                    <button id="start-experience" class="btn primary large">Iniciar ExperiÃªncia</button>
+                    <button id="enter-vr-welcome" class="btn secondary large" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 3l14 9-14 9V3zm14 0v18"></path>
+                        </svg>
+                        Entrar em VR Direto
+                    </button>
+                </div>
+                <p class="welcome-note">Funciona em desktop e Meta Quest 3S. Para VR, use HTTPS.</p>
+            </div>
+        </div>
+
+        <div class="vr-hint" id="vr-hint" aria-live="polite">
+            <div class="vr-hint-content">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 3l14 9-14 9V3zm14 0v18"></path>
+                </svg>
+                <span>Pressione o botÃ£o <strong>VR</strong> no topo ou use o headset Meta Quest para entrar em realidade virtual</span>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg class="logo-footer" viewBox="0 0 200 50">
+                        <text x="100" y="34" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="28" fill="#FF6B00">CENTAURO</text>
+                        <text x="100" y="46" text-anchor="middle" font-family="Rajdhani, sans-serif" font-weight="500" font-size="8" fill="#00FFFF" letter-spacing="3">FUTURE RUNNING</text>
+                    </svg>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacidade</a>
+                    <a href="#" class="footer-link">Termos de Uso</a>
+                    <a href="#" class="footer-link">Contato</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>Â© 2025 Centauro VR - Future Running Showroom. ExperiÃªncia educacional sem fins comerciais.</p>
+                    <p>Imagens de produtos sÃ£o ilustrativas. EspecificaÃ§Ãµes baseadas em informaÃ§Ãµes pÃºblicas dos fabricantes.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
